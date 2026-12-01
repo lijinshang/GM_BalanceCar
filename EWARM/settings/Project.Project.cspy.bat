@@ -25,7 +25,7 @@ if not "%~1" == "" goto debugFile
 
 @echo on 
 
-"C:\Program Files (x86)\IAR Systems\Embedded Workbench 8.2\common\bin\cspybat" -f "D:\我的项目\个人项目\41 有刷电机平衡车\软件\1\GM_BalanceCar\EWARM\settings\Project.Project.general.xcl" --backend -f "D:\我的项目\个人项目\41 有刷电机平衡车\软件\1\GM_BalanceCar\EWARM\settings\Project.Project.driver.xcl" 
+"C:\Program Files (x86)\IAR Systems\Embedded Workbench 8.2\common\bin\cspybat" -f "D:\我的项目\个人项目\38 有刷电机平衡车\开源\GM_BalanceCar\EWARM\settings\Project.Project.general.xcl" --backend -f "D:\我的项目\个人项目\38 有刷电机平衡车\开源\GM_BalanceCar\EWARM\settings\Project.Project.driver.xcl" 
 
 @echo off 
 goto end 
@@ -34,7 +34,7 @@ goto end
 
 @echo on 
 
-"C:\Program Files (x86)\IAR Systems\Embedded Workbench 8.2\common\bin\cspybat" -f "D:\我的项目\个人项目\41 有刷电机平衡车\软件\1\GM_BalanceCar\EWARM\settings\Project.Project.general.xcl" "--debug_file=%~1" --backend -f "D:\我的项目\个人项目\41 有刷电机平衡车\软件\1\GM_BalanceCar\EWARM\settings\Project.Project.driver.xcl" 
+"C:\Program Files (x86)\IAR Systems\Embedded Workbench 8.2\common\bin\cspybat" -f "D:\我的项目\个人项目\38 有刷电机平衡车\开源\GM_BalanceCar\EWARM\settings\Project.Project.general.xcl" "--debug_file=%~1" --backend -f "D:\我的项目\个人项目\38 有刷电机平衡车\开源\GM_BalanceCar\EWARM\settings\Project.Project.driver.xcl" 
 
 @echo off 
 :end

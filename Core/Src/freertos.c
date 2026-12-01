@@ -34,7 +34,6 @@
 #include "BalanceCarControl.h"
 #include "BuzzerSound.h"
 #include "battery_monitor.h"
-#include "SerialDebug.h"
 #include "ws2812b.h"
 
 /* USER CODE END Includes */
@@ -208,11 +207,6 @@ void Start_TimeBase_Task(void const * argument)
 			
 			PowerHandle();
 			
-		}
-		
-		if(n_1ms%50==0)
-		{
-			SerialDebug_DataWaveform();
 		}
 		
 		if(Power.PowerStatus == ON)

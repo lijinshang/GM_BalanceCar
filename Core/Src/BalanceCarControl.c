@@ -48,6 +48,7 @@ USB便捷充电：支持USB接口充电
 
 #include "math.h"
 #include "BalanceCarControl.h"
+#include "CommsDebug.h"
 #include "Power.h"
 #include "BuzzerSound.h"
 #include "ws2812b.h"
@@ -296,6 +297,30 @@ void BalanceCarControl(void)
 	{
 		osMessagePut(BuzzerQueueHandle, (uint32_t)SND_SIREN, 0);
 	}
+
+	CommsDebug_SetVar( 1, mpu6xxx.accel.x);
+	CommsDebug_SetVar( 2, mpu6xxx.accel.y);
+	CommsDebug_SetVar( 3, mpu6xxx.accel.z);
+	CommsDebug_SetVar( 4, mpu6xxx.gyro.x);
+	CommsDebug_SetVar( 5, mpu6xxx.gyro.y);
+	CommsDebug_SetVar( 6, mpu6xxx.gyro.z);
+	CommsDebug_SetVar( 7, EulerAngles.Roll);
+	CommsDebug_SetVar( 8, EulerAngles.Pitch);
+	CommsDebug_SetVar( 9, EulerAngles.Yaw);
+	CommsDebug_SetVar(20, PID_GetAngleOutput());
+	CommsDebug_SetVar(21, speed_pid.output);
+	CommsDebug_SetVar(22, turn_pid.output);
+	CommsDebug_SetVar(23, speed_pid.actual);
+	CommsDebug_SetVar(24, turn_pid.actual);
+	CommsDebug_SetVar(25, PID_GetAngleController()->error);
+	CommsDebug_SetVar(26, speed_pid.error);
+	CommsDebug_SetVar(27, motor_output.left);
+	CommsDebug_SetVar(28, motor_output.right);
+	CommsDebug_SetVar(29, System.battery_voltage);
+	CommsDebug_SetVar(30, System.M1_Current);
+	CommsDebug_SetVar(31, System.M2_Current);
+	CommsDebug_SetVar(32, (float)System.state);
+
 	last_state = System.state;
 }
 

@@ -21,8 +21,8 @@
 #include "usart.h"
 
 /* USER CODE BEGIN 0 */
-#include "SerialDebug.h"
 #include "BalanceCarControl.h"
+#include "CommsDebug.h"
 #include "string.h"
 
 uint8_t COM1_TX_Buffer[COM1_TX_BUFFER_LENTH];
@@ -346,11 +346,11 @@ void UsartReceive_IDLE(UART_HandleTypeDef *huart)
 	if ((__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) != RESET))
 	{
 		__HAL_UART_CLEAR_IDLEFLAG(huart);
-		HAL_UART_DMAStop(huart);
 		
 		if(huart->Instance==USART1)
 		{
 			COM1.RX_Len = (uint32_t)COM1_RX_BUFFER_LENTH - __HAL_DMA_GET_COUNTER(&hdma_usart1_rx);
+			HAL_UART_AbortReceive(huart);
 			HAL_UART_Receive_DMA(huart, COM1_RX_Buffer, COM1_RX_BUFFER_LENTH);
 			
 			IMU_ParseFrame(COM1_RX_Buffer, COM1.RX_Len);
@@ -358,9 +358,11 @@ void UsartReceive_IDLE(UART_HandleTypeDef *huart)
 		if(huart->Instance==USART6)
 		{
 			COM6.RX_Len = (uint32_t)COM6_RX_BUFFER_LENTH - __HAL_DMA_GET_COUNTER(&hdma_usart6_rx);
+			HAL_UART_AbortReceive(huart);
 			HAL_UART_Receive_DMA(huart, COM6_RX_Buffer, COM6_RX_BUFFER_LENTH);
-			SerialDebug_ParameterDebug();
-			UpdateParameters(Parameter);
+			
+			for (uint16_t i = 0; i < COM6.RX_Len; i++)
+				CommsDebug_FeedRxByte(COM6_RX_Buffer[i]);
 		}
 		
 	}

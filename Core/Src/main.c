@@ -35,6 +35,8 @@
 #include "battery_monitor.h"
 #include "usbh_hid_gamepad.h"
 #include "flash_storage.h"
+#include "CommsDebug.h"
+#include "string.h"
 
 /* USER CODE END Includes */
 
@@ -68,6 +70,55 @@ void MX_FREERTOS_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+static uint8_t CommsDebug_UartSend(const uint8_t *buf, uint16_t len)
+{
+    if (COM6.DMA_Send_flag == SET) return 0;
+    if (len > COM6_TX_BUFFER_LENTH) len = COM6_TX_BUFFER_LENTH;
+    memcpy(COM6_TX_Buffer, buf, len);
+    USART_SendData_DMA(&huart6, COM6_TX_Buffer, len);
+    return 1;
+}
+
+static void CommsDebug_OnControl(uint8_t ctrlId, int16_t val)
+{
+    (void)ctrlId;
+    (void)val;
+}
+
+static void CommsDebug_OnWrite(uint8_t vid, float physical)
+{
+    switch (vid)
+    {
+        case 10: SetTargetSpeed(physical); break;
+        case 11: PID_GetAngleController()->Kp = physical; break;
+        case 12: PID_GetAngleController()->Ki = physical; break;
+        case 13: PID_GetAngleController()->Kd = physical; break;
+        case 14: speed_pid.Kp = physical; break;
+        case 15: speed_pid.Ki = physical; break;
+        case 16: speed_pid.Kd = physical; break;
+        case 17: turn_pid.Kp = physical; break;
+        case 18: turn_pid.Ki = physical; break;
+        case 19: turn_pid.Kd = physical; break;
+        default: break;
+    }
+}
+
+static void CommsDebug_AppInit(void)
+{
+    CommsDebug_SetTransmitFn(CommsDebug_UartSend);
+    CommsDebug_SetControlCallback(CommsDebug_OnControl);
+    CommsDebug_SetWriteCallback(CommsDebug_OnWrite);
+
+    CommsDebug_Init();
+
+    const uint8_t kBroadcast[] = {
+        1, 2, 3, 4, 5, 6, 7, 8, 9,
+        20, 21, 22, 23, 24, 25, 26, 27, 28,
+        29, 30, 31, 32
+    };
+    CommsDebug_SetBroadcast(50, kBroadcast, (uint8_t)(sizeof(kBroadcast) / sizeof(kBroadcast[0])));
+}
 
 /* USER CODE END 0 */
 
@@ -151,6 +202,8 @@ int main(void)
     BatteryMonitor_Init(&System.bat_monitor, 2, 6, DEFAULT_HYSTERESIS);
     
     FlashStorage_Init();
+
+    CommsDebug_AppInit();
 	
   /* USER CODE END 2 */
 
@@ -243,6 +296,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			System.M1_Current = Get_M1_Current();
 			System.M2_Current = Get_M2_Current();
 		}
+
+		CommsDebug_Tick(1);
 
 		if(n_1ms%10==0)
 		{

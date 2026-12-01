@@ -1102,8 +1102,9 @@
                 <file>
                     <name>$PROJ_DIR$\..\Core\Src\Power.c</name>
                 </file>
+
                 <file>
-                    <name>$PROJ_DIR$\..\Core\Src\SerialDebug.c</name>
+                    <name>$PROJ_DIR$\..\Core\Src\CommsDebug.c</name>
                 </file>
                 <file>
                     <name>$PROJ_DIR$\..\Core\Src\spi.c</name>
